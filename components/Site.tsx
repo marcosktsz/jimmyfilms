@@ -142,9 +142,12 @@ export default function Site({ lang }: { lang: Lang }) {
       }}
     >
       <header className="jh-header">
-        <a className="jh-logo" href="#" onClick={(e) => (e.preventDefault(), go(0))}>
-          <img src="/media/logo.png" alt="JIMMY FILMS" />
-        </a>
+        <div className="jh-brand">
+          <a className="jh-logo" href="#" onClick={(e) => (e.preventDefault(), go(0))}>
+            <img src="/media/logo.png" alt="JIMMY FILMS" />
+          </a>
+          <span className="jh-badge">NEW WEBSITE</span>
+        </div>
         <nav className="jh-header-nav" aria-label="Sections">
           {t.nav.map((label, i) => (
             <a
