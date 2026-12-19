@@ -1,24 +1,23 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { content, email, reels, socials, type Lang } from "@/lib/content";
 import Reel from "./Reel";
 
 const COUNT = 4;
 const HASHES = ["", "#films", "#commercial", "#contacts"];
 
-function Panel({ r, title, text, kicker, className, id, active, i }: {
+function Panel({ r, title, text, kicker, className, active, i }: {
   r: typeof reels.films;
   title: string;
   text: string;
   kicker: string;
   className?: string;
-  id: string;
   active: boolean;
   i: number;
 }) {
   return (
-    <section className={`jh-panel ${className ?? ""}`} id={id} aria-label={title} style={{ "--i": i } as CSSProperties}>
+    <section className={`jh-panel ${className ?? ""}`} aria-label={title} style={{ "--i": i } as CSSProperties}>
       <Reel items={r.items} active={active} />
       <div className="jh-panel-shading" />
       <div className="jh-film-glass" />
@@ -47,119 +46,109 @@ export default function Site({ lang }: { lang: Lang }) {
   const t = content[lang];
   const [index, setIndex] = useState(0);
   const root = useRef<HTMLElement>(null);
-  const pos = useRef(0);
-  const target = useRef(0);
-  const shown = useRef(0);
-  const settle = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const touchY = useRef<number | null>(null);
-
-  const anchor = useRef(0);
-  const offset = useRef(0);
-  const committed = useRef(false);
-
-  const snap = useCallback(() => {
-    offset.current = 0;
-    committed.current = false;
-    target.current = anchor.current;
-  }, []);
-
-  const go = useCallback((to: number) => {
-    anchor.current = Math.max(0, Math.min(COUNT - 1, to));
-    offset.current = 0;
-    committed.current = true;
-    target.current = anchor.current;
-    clearTimeout(settle.current);
-    settle.current = setTimeout(snap, 80);
-  }, [snap]);
-
-  const nudge = useCallback((delta: number) => {
-    clearTimeout(settle.current);
-    settle.current = setTimeout(snap, 80);
-    if (committed.current) return;
-    offset.current += delta;
-    if (Math.abs(offset.current) > 0.18) {
-      go(anchor.current + Math.sign(offset.current));
-      return;
-    }
-    target.current = Math.max(0, Math.min(COUNT - 1, anchor.current + offset.current));
-  }, [go, snap]);
+  const sections = useRef<HTMLDivElement>(null);
+  const goRef = useRef<((to: number) => void) | null>(null);
 
   useEffect(() => {
-    const i = HASHES.indexOf(location.hash);
-    if (i > 0) pos.current = target.current = anchor.current = i;
+    const GLIDE = 900;
+    const vh = () => window.innerHeight;
+    let anchor = 0;
+    let shown = -1;
+    let committed = false;
+    let lockUntil = 0;
+    let lastWheel = 0;
+    let lastAbs = 0;
+    let acc = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
-    let raf = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      const k = 1 - Math.exp(-((now - last) / 1000) * 6);
-      last = now;
-      const diff = target.current - pos.current;
-      pos.current = Math.abs(diff) < 0.0005 ? target.current : pos.current + diff * k;
-      root.current?.style.setProperty("--p", pos.current.toFixed(4));
-      const idx = Math.round(pos.current);
-      if (idx !== shown.current) {
-        shown.current = idx;
+    const go = (to: number) => {
+      anchor = Math.max(0, Math.min(COUNT - 1, to));
+      committed = true;
+      lockUntil = performance.now() + GLIDE;
+      window.scrollTo({ top: anchor * vh(), behavior: "smooth" });
+    };
+
+    const onScroll = () => {
+      const p = window.scrollY / vh();
+      root.current?.style.setProperty("--p", p.toFixed(4));
+      const idx = Math.max(0, Math.min(COUNT - 1, Math.round(p)));
+      if (idx !== shown) {
+        shown = idx;
         setIndex(idx);
         history.replaceState(null, "", location.pathname + HASHES[idx]);
       }
-      raf = requestAnimationFrame(tick);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const now = performance.now();
+        if (now < lockUntil) return;
+        const q = window.scrollY / vh();
+        const nearest = Math.round(q);
+        if (Math.abs(q - nearest) < 0.002) {
+          anchor = nearest;
+          return;
+        }
+        if (now < lockUntil + 600) return go(anchor);
+        go(Math.abs(q - anchor) < 0.25 ? nearest : q > anchor ? Math.ceil(q) : Math.floor(q));
+      }, 140);
     };
-    raf = requestAnimationFrame(tick);
-    shown.current = Math.round(pos.current);
-    setTimeout(() => setIndex(shown.current), 0);
+
+    const start = Math.max(0, HASHES.indexOf(location.hash));
+    window.scrollTo({ top: start * vh(), behavior: "instant" });
+    anchor = start;
+    onScroll();
 
     const onWheel = (e: WheelEvent) => {
-      nudge(e.deltaY / (window.innerHeight * 0.9));
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      const now = performance.now();
+      const abs = Math.abs(e.deltaY);
+      const gap = now - lastWheel;
+      const prev = lastAbs;
+      lastWheel = now;
+      lastAbs = abs;
+      if (gap > 120) acc = 0;
+      if (now < lockUntil) return;
+      if (committed) {
+        if (gap < 100 && abs <= prev * 1.15) return;
+        committed = false;
+        acc = 0;
+      }
+      acc += e.deltaY;
+      if (Math.abs(acc) < 30) return;
+      go(anchor + Math.sign(acc));
+      acc = 0;
     };
     const onKey = (e: KeyboardEvent) => {
-      const step = ["ArrowRight", "ArrowDown", "PageDown"].includes(e.key) ? 1 : ["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key) ? -1 : 0;
-      if (step) go(anchor.current + step);
+      const down = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key);
+      const up = ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key);
+      if (!down && !up) return;
+      e.preventDefault();
+      if (performance.now() >= lockUntil) go(anchor + (down ? 1 : -1));
     };
-    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("keydown", onKey);
+    goRef.current = go;
     return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(settle.current);
+      clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKey);
     };
-  }, [go, nudge]);
+  }, []);
+
+  const goTo = (i: number) => goRef.current?.(i);
 
   return (
-    <main
-      ref={root}
-      className="jh-root"
-      onTouchStart={(e) => (touchY.current = e.touches[0].clientY)}
-      onTouchMove={(e) => {
-        if (touchY.current === null) return;
-        const y = e.touches[0].clientY;
-        nudge((touchY.current - y) / window.innerHeight);
-        touchY.current = y;
-      }}
-      onTouchEnd={() => {
-        touchY.current = null;
-        snap();
-      }}
-    >
+    <>
+    <main ref={root} className="jh-root">
       <header className="jh-header">
         <div className="jh-brand">
-          <a className="jh-logo" href="#" onClick={(e) => (e.preventDefault(), go(0))}>
+          <a className="jh-logo" href="#" onClick={(e) => (e.preventDefault(), goTo(0))}>
             <img src="/media/logo.png" alt="JIMMY FILMS" />
           </a>
           <span className="jh-badge">NEW WEBSITE</span>
         </div>
-        <nav className="jh-header-nav" aria-label="Sections">
-          {t.nav.map((label, i) => (
-            <a
-              key={label}
-              href={HASHES[i + 1]}
-              className={index === i + 1 ? "active" : ""}
-              onClick={(e) => (e.preventDefault(), go(i + 1))}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
       </header>
 
       <div className="jh-strip">
@@ -188,10 +177,10 @@ export default function Site({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <Panel id="films" className="jh-films" r={reels.films} {...t.films} kicker="01" active={index === 1} i={1} />
-        <Panel id="commercial" className="jh-commercial" r={reels.commercial} {...t.commercial} kicker="02" active={index === 2} i={2} />
+        <Panel className="jh-films" r={reels.films} {...t.films} kicker="01" active={index === 1} i={1} />
+        <Panel className="jh-commercial" r={reels.commercial} {...t.commercial} kicker="02" active={index === 2} i={2} />
 
-        <section className="jh-panel jh-contact" id="contacts" aria-label="Contacts" style={{ "--i": 3 } as CSSProperties}>
+        <section className="jh-panel jh-contact" aria-label="Contacts" style={{ "--i": 3 } as CSSProperties}>
           <div className="jh-panel-kicker">03 / JIMMY FILMS / CONTACTS</div>
           <div className="jh-contact-main">
             <h2>{t.contact.title}</h2>
@@ -212,7 +201,7 @@ export default function Site({ lang }: { lang: Lang }) {
       <div className="jh-pagination" aria-label="Navigate sections">
         {t.sections.map((label, i) => (
           <div className="jh-page-indicator" key={label}>
-            <button type="button" className={`jh-dot ${index === i ? "on" : ""}`} aria-label={label} onClick={() => go(i)} />
+            <button type="button" className={`jh-dot ${index === i ? "on" : ""}`} aria-label={label} onClick={() => goTo(i)} />
             <span className={index === i ? "shown" : ""}>{label}</span>
           </div>
         ))}
@@ -220,12 +209,13 @@ export default function Site({ lang }: { lang: Lang }) {
 
       <div className="jh-progress">
         <span>0{index + 1} / 0{COUNT}</span>
-        <span>{t.scroll}</span>
-      </div>
-      <div className="jh-controls">
-        <button aria-label="Previous section" disabled={index === 0} onClick={() => go(index - 1)}>←</button>
-        <button aria-label="Next section" disabled={index === COUNT - 1} onClick={() => go(index + 1)}>→</button>
       </div>
     </main>
+    <div ref={sections} aria-hidden>
+      {Array.from({ length: COUNT }, (_, i) => (
+        <div key={i} className="jh-snap" />
+      ))}
+    </div>
+    </>
   );
 }

@@ -4,26 +4,22 @@ export const content = {
   it: {
     kicker: "INDEPENDENT FILM STUDIO / JIMMY",
     sections: ["SHOWREEL", "FILMS", "COMMERCIAL", "CONTACTS"],
-    nav: ["FILMS", "COMMERCIAL", "CONTACTS"],
     films: { title: "Films", text: "Film selezionati in movimento." },
     commercial: { title: "Commercial", text: "Lavori selezionati su commissione." },
     contact: {
       title: "Realizziamo qualcosa insieme.",
       text: "Per film, progetti commerciali e collaborazioni.",
     },
-    scroll: "SCORRI PER ESPLORARE",
   },
   en: {
     kicker: "INDEPENDENT FILM STUDIO / JIMMY",
     sections: ["SHOWREEL", "FILMS", "COMMERCIAL", "CONTACTS"],
-    nav: ["FILMS", "COMMERCIAL", "CONTACTS"],
     films: { title: "Films", text: "Selected films in motion." },
     commercial: { title: "Commercial", text: "Selected commissioned work." },
     contact: {
       title: "Let's make something together.",
       text: "For films, commercial projects and collaborations.",
     },
-    scroll: "SCROLL TO EXPLORE",
   },
 } as const;
 
