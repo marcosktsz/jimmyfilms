@@ -44,7 +44,6 @@ export default function Films({ title, watch, films, lang, i }: Props) {
     <section className="jh-panel jh-films" aria-label={title} style={{ "--i": i } as CSSProperties}>
       <div className="jh-films-copy">
         <div className="jh-films-top">
-          <div className="jh-panel-kicker">01 / JIMMY SELECTED WORK</div>
           {film && (
             <button type="button" className="jh-back" onClick={() => setOpen(null)}>
               ← {title}

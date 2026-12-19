@@ -24,7 +24,6 @@ function Panel({ r, title, text, kicker, className, active, i }: {
       <div className="jh-panel-shading" />
       <div className="jh-film-glass" />
       <div className="jh-panel-copy">
-        <div className="jh-panel-kicker">{kicker} / JIMMY SELECTED WORK</div>
         <div className="jh-panel-bottom">
           <div>
             <h2>{title}</h2>
@@ -171,13 +170,11 @@ export default function Site({ lang }: { lang: Lang }) {
           <div className="jh-hero-cover" />
           <div className="jh-film-glass" />
           <div className="jh-hero-content">
-            <span className="jh-kicker">{t.kicker}</span>
             <div className="jh-hero-bottom">
               <div>
                 <h1>JIMMY FILMS</h1>
                 <p>FILMS <span>/</span> COMMERCIAL</p>
               </div>
-              <div className="jh-hero-index">SHOWREEL<br />2026</div>
             </div>
           </div>
         </section>

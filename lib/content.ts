@@ -2,7 +2,6 @@ export type Lang = "it" | "en";
 
 export const content = {
   it: {
-    kicker: "INDEPENDENT FILM STUDIO / JIMMY",
     sections: ["SHOWREEL", "FILMS", "COMMERCIAL", "CONTACTS"],
     films: { title: "Films", watch: "Guarda il film", trailer: "TRAILER" },
     commercial: { title: "Commercial", text: "Lavori selezionati su commissione." },
@@ -12,7 +11,6 @@ export const content = {
     },
   },
   en: {
-    kicker: "INDEPENDENT FILM STUDIO / JIMMY",
     sections: ["SHOWREEL", "FILMS", "COMMERCIAL", "CONTACTS"],
     films: { title: "Films", watch: "Watch film", trailer: "TRAILER" },
     commercial: { title: "Commercial", text: "Selected commissioned work." },
