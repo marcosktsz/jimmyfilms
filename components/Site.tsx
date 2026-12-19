@@ -2,13 +2,15 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { content, email, reels, socials, type Lang } from "@/lib/content";
+import { films } from "@/lib/films";
+import Films from "./Films";
 import Reel from "./Reel";
 
 const COUNT = 4;
 const HASHES = ["", "#films", "#commercial", "#contacts"];
 
 function Panel({ r, title, text, kicker, className, active, i }: {
-  r: typeof reels.films;
+  r: typeof reels.commercial;
   title: string;
   text: string;
   kicker: string;
@@ -68,9 +70,10 @@ export default function Site({ lang }: { lang: Lang }) {
       window.scrollTo({ top: anchor * vh(), behavior: "smooth" });
     };
 
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
     const onScroll = () => {
       const p = window.scrollY / vh();
-      root.current?.style.setProperty("--p", p.toFixed(4));
+      if (!coarse) root.current?.style.setProperty("--p", p.toFixed(4));
       const idx = Math.max(0, Math.min(COUNT - 1, Math.round(p)));
       if (idx !== shown) {
         shown = idx;
@@ -97,9 +100,11 @@ export default function Site({ lang }: { lang: Lang }) {
     anchor = start;
     onScroll();
 
+    const modalOpen = () => !!document.querySelector(".jh-fs");
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey) return;
       e.preventDefault();
+      if (modalOpen()) return;
       const now = performance.now();
       const abs = Math.abs(e.deltaY);
       const gap = now - lastWheel;
@@ -119,6 +124,7 @@ export default function Site({ lang }: { lang: Lang }) {
       acc = 0;
     };
     const onKey = (e: KeyboardEvent) => {
+      if (modalOpen()) return;
       const down = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key);
       const up = ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key);
       if (!down && !up) return;
@@ -147,7 +153,6 @@ export default function Site({ lang }: { lang: Lang }) {
           <a className="jh-logo" href="#" onClick={(e) => (e.preventDefault(), goTo(0))}>
             <img src="/media/logo.png" alt="JIMMY FILMS" />
           </a>
-          <span className="jh-badge">NEW WEBSITE</span>
         </div>
       </header>
 
@@ -177,7 +182,7 @@ export default function Site({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <Panel className="jh-films" r={reels.films} {...t.films} kicker="01" active={index === 1} i={1} />
+        <Films title={t.films.title} watch={t.films.watch} films={films} lang={lang} i={1} />
         <Panel className="jh-commercial" r={reels.commercial} {...t.commercial} kicker="02" active={index === 2} i={2} />
 
         <section className="jh-panel jh-contact" aria-label="Contacts" style={{ "--i": 3 } as CSSProperties}>

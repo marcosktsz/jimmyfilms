@@ -4,7 +4,7 @@ export const content = {
   it: {
     kicker: "INDEPENDENT FILM STUDIO / JIMMY",
     sections: ["SHOWREEL", "FILMS", "COMMERCIAL", "CONTACTS"],
-    films: { title: "Films", text: "Film selezionati in movimento." },
+    films: { title: "Films", watch: "Guarda il film", trailer: "TRAILER" },
     commercial: { title: "Commercial", text: "Lavori selezionati su commissione." },
     contact: {
       title: "Realizziamo qualcosa insieme.",
@@ -14,7 +14,7 @@ export const content = {
   en: {
     kicker: "INDEPENDENT FILM STUDIO / JIMMY",
     sections: ["SHOWREEL", "FILMS", "COMMERCIAL", "CONTACTS"],
-    films: { title: "Films", text: "Selected films in motion." },
+    films: { title: "Films", watch: "Watch film", trailer: "TRAILER" },
     commercial: { title: "Commercial", text: "Selected commissioned work." },
     contact: {
       title: "Let's make something together.",
@@ -30,13 +30,6 @@ export const socials = {
 };
 
 export const reels = {
-  films: {
-    titles: ["CALO", "COME QUANDO ERAVAMO BAMBINI", "FAREWELL", "MONTAGNA"],
-    items: [
-      { video: "/media/films-1.mp4", poster: "/media/films-1.jpg" },
-      { video: "/media/films-2.mp4", poster: "/media/films-2.jpg" },
-    ],
-  },
   commercial: {
     titles: ["GIADA SERIO", "18/9 — CONFEZIONI ARTIGIANE", "VERONA × BRIAN"],
     items: [
