@@ -8,7 +8,7 @@ export type Film = {
   year: number;
   runtimeMin: number;
   bio: Localized;
-  vimeoUrl: string;
+  vimeoUrl?: string;
   trailerAsset: string;
   thumbnail: string;
   aspectRatio: number;
@@ -21,52 +21,104 @@ const placeholderBio: Localized = {
 
 export const films: Film[] = [
   {
-    slug: "calo",
-    title: "CALO",
-    year: 2024,
-    runtimeMin: 14,
-    bio: placeholderBio,
-    vimeoUrl: "https://vimeo.com/838833197",
-    trailerAsset: "https://vimeo.com/838833197",
-    thumbnail:
-      "https://i.vimeocdn.com/video/1687963934-ab01402f72f35d35a172945a4f9790cb4422bf4f827dbf559102eec623ad1c93-d_1280?region=us",
-    aspectRatio: 2.37,
-  },
-  {
     slug: "come-quando-eravamo-bambini",
     title: "COME QUANDO ERAVAMO BAMBINI",
     year: 2023,
     runtimeMin: 18,
     bio: placeholderBio,
-    vimeoUrl: "https://vimeo.com/305804202",
-    trailerAsset: "https://vimeo.com/305804202",
-    thumbnail:
-      "https://i.vimeocdn.com/video/745401042-eed1eb13ea9e65f98e145ffa62f2aed039d3b5a3712748287f295f8c21142876-d_1280?region=us",
+    trailerAsset: "/media/trailers/come-quando-eravamo-bambini.mp4",
+    thumbnail: "/media/trailers/come-quando-eravamo-bambini.jpg",
     aspectRatio: 16 / 9,
   },
   {
-    slug: "farewell",
-    title: "FAREWELL",
+    slug: "london-farewell",
+    title: "LONDON FAREWELL",
     year: 2023,
     runtimeMin: 16,
     bio: placeholderBio,
-    vimeoUrl: "https://vimeo.com/191282143",
-    trailerAsset: "https://vimeo.com/191282143",
-    thumbnail:
-      "https://i.vimeocdn.com/video/602245838-736fe127f75f39c5e9aff9f812cc6e6f3deead810841983519238a4c6c47ca1e-d_1280?region=us",
+    trailerAsset: "/media/trailers/london-farewell.mp4",
+    thumbnail: "/media/trailers/london-farewell.jpg",
     aspectRatio: 16 / 9,
   },
   {
-    slug: "montagna",
-    title: "MONTAGNA",
-    year: 2022,
-    runtimeMin: 12,
+    slug: "verona-x-brian",
+    title: "VERONA X BRIAN",
+    year: 2024,
+    runtimeMin: 3,
     bio: placeholderBio,
-    vimeoUrl: "https://vimeo.com/86804198",
-    trailerAsset: "https://vimeo.com/86804198",
-    thumbnail:
-      "https://i.vimeocdn.com/video/488747804-cb0545d5795bc5bb11b910f6c7066bb2043445451fae4d162f7fdfc914bf0071-d_1280?region=us",
-    aspectRatio: 2.4,
+    trailerAsset: "/media/trailers/verona-x-brian.mp4",
+    thumbnail: "/media/trailers/verona-x-brian.jpg",
+    aspectRatio: 16 / 9,
+  },
+  {
+    slug: "villa-studio",
+    title: "VILLA STUDIO",
+    year: 2024,
+    runtimeMin: 3,
+    bio: placeholderBio,
+    trailerAsset: "/media/trailers/villa-studio.mp4",
+    thumbnail: "/media/trailers/villa-studio.jpg",
+    aspectRatio: 16 / 9,
+  },
+  {
+    slug: "lessinia",
+    title: "LESSINIA",
+    year: 2024,
+    runtimeMin: 3,
+    bio: placeholderBio,
+    trailerAsset: "/media/trailers/lessinia.mp4",
+    thumbnail: "/media/trailers/lessinia.jpg",
+    aspectRatio: 16 / 9,
+  },
+  {
+    slug: "celeste",
+    title: "CELESTE",
+    year: 2024,
+    runtimeMin: 3,
+    bio: placeholderBio,
+    trailerAsset: "/media/trailers/celeste.mp4",
+    thumbnail: "/media/trailers/celeste.jpg",
+    aspectRatio: 1280 / 1080,
+  },
+  {
+    slug: "giada-serio",
+    title: "GIADA SERIO",
+    year: 2024,
+    runtimeMin: 3,
+    bio: placeholderBio,
+    trailerAsset: "/media/trailers/giada-serio.mp4",
+    thumbnail: "/media/trailers/giada-serio.jpg",
+    aspectRatio: 9 / 16,
+  },
+  {
+    slug: "verona-timelapse",
+    title: "VERONA TIMELAPSE",
+    year: 2024,
+    runtimeMin: 3,
+    bio: placeholderBio,
+    trailerAsset: "/media/trailers/verona-timelapse.mp4",
+    thumbnail: "/media/trailers/verona-timelapse.jpg",
+    aspectRatio: 9 / 16,
+  },
+  {
+    slug: "villa",
+    title: "VILLA",
+    year: 2024,
+    runtimeMin: 3,
+    bio: placeholderBio,
+    trailerAsset: "/media/trailers/villa.mp4",
+    thumbnail: "/media/trailers/villa.jpg",
+    aspectRatio: 9 / 16,
+  },
+  {
+    slug: "notte-in-dji",
+    title: "NOTTE IN DJI",
+    year: 2024,
+    runtimeMin: 3,
+    bio: placeholderBio,
+    trailerAsset: "/media/trailers/notte-in-dji.mp4",
+    thumbnail: "/media/trailers/notte-in-dji.jpg",
+    aspectRatio: 1,
   },
 ];
 

@@ -233,3 +233,32 @@ html{scroll-snap-type:y mandatory}
 .jh-tile-glow{display:none}
 .jh-hero-video,.jh-reel,.jh-hero-bottom h1,.jh-panel-bottom h2,.jh-hero-bottom p,.jh-panel-bottom p,.jh-bento,.jh-detail,.jh-films-head h2,.jh-kicker,.jh-panel-kicker,.jh-hero-index,.jh-selected{will-change:auto}
 }
+
+.jh-films-head{justify-content:space-between}
+.jh-root .jh-more{border:0;background:none;padding:0 0 .6em;cursor:pointer;color:rgba(235,226,210,.76);font:400 11px/1.5 monospace;letter-spacing:.16em;text-transform:uppercase;transition:color .2s ease}
+.jh-root .jh-more:hover{color:#A5CBD2}
+.jh-more i{font-style:normal;color:#9CC9D1;margin-left:6px}
+.jh-detail{grid-template-rows:minmax(0,1fr)}
+.jh-trailer.tall{width:auto;height:100%;max-height:none;justify-self:center}
+.jh-car{--lg:50cqw;--md:24cqw;--sm:10cqw;--gap:1.2cqw;flex:1;min-height:0;container-type:inline-size;display:flex;touch-action:pan-y;user-select:none;transform:translate3d(0,calc(var(--l) * -12vh),0);opacity:calc(1 - abs(var(--l)) * 1.4)}
+.jh-slide{flex:none;width:var(--w);height:100%;margin-right:var(--m);opacity:var(--o);transition:width .7s cubic-bezier(.22,.7,.18,1),margin .7s cubic-bezier(.22,.7,.18,1),opacity .5s ease}
+.jh-slide.d0{--w:var(--lg);--m:var(--gap);--o:1}
+.jh-slide.d1{--w:var(--md);--m:var(--gap);--o:1}
+.jh-slide.d2,.jh-slide.d3{--w:var(--sm);--m:var(--gap);--o:1}
+.jh-slide.dx{--w:0cqw;--m:0cqw;--o:0;pointer-events:none}
+.jh-slide.d2 h3,.jh-slide.d3 h3,.jh-slide.d2 .jh-tile-index,.jh-slide.d3 .jh-tile-index{opacity:0}
+.jh-slide h3,.jh-slide .jh-tile-index{transition:opacity .4s ease}
+.jh-slide.d0 h3{font-size:clamp(24px,3.6vw,56px)}
+.jh-slide.d1 h3{font-size:clamp(14px,1.8vw,26px)}
+.jh-slide-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8);opacity:0;transition:opacity .6s ease}
+.jh-slide-video.on{opacity:1}
+.jh-car-nav{display:flex;gap:18px;padding-bottom:.6em}
+.jh-root .jh-car-nav button:disabled{opacity:.3;cursor:default}
+@media(max-width:700px){
+.jh-car{--lg:72cqw;--md:20cqw;--sm:0cqw;--gap:2.5cqw}
+.jh-slide.d2,.jh-slide.d3{--w:0cqw;--m:0cqw;--o:0}
+.jh-detail{grid-template-rows:none}
+.jh-trailer.tall{width:60%;height:auto}
+}
+.jh-root .jh-car-nav button{font-size:18px;letter-spacing:0}
+@media(max-width:700px){.jh-slide.d1 h3{opacity:0}}
