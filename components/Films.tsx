@@ -17,7 +17,7 @@ export default function Films({ title, films, lang, i }: Props) {
   const [mounted, setMounted] = useState<number[]>([0]);
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
 
-  const last = Math.max(0, films.length - 4);
+  const last = films.length - 1;
 
   useEffect(() => {
     const saved = Number(sessionStorage.getItem("jh-car"));
@@ -51,7 +51,7 @@ export default function Films({ title, films, lang, i }: Props) {
     if (drag.current?.moved) return;
     sessionStorage.setItem("jh-resume", String(e.currentTarget.querySelector("video")?.currentTime ?? 0));
     sessionStorage.setItem("jh-nav", "1");
-    router.push(`/${lang}/films/${slug}`);
+    router.push(`/films/${slug}`);
   };
 
   return (
@@ -89,7 +89,7 @@ export default function Films({ title, films, lang, i }: Props) {
                 onPointerEnter={(e) => {
                   if (e.pointerType === "mouse") {
                     setHover(n);
-                    router.prefetch(`/${lang}/films/${f.slug}`);
+                    router.prefetch(`/films/${f.slug}`);
                   }
                 }}
                 onPointerLeave={() => setHover(null)}

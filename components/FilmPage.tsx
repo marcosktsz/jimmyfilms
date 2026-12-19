@@ -23,8 +23,8 @@ export default function FilmPage({ film, lang, back, watch }: Props) {
 
   const goBack = useCallback(() => {
     if (sessionStorage.getItem("jh-nav") === "1") router.back();
-    else router.push(`/${lang}#films`);
-  }, [router, lang]);
+    else router.push("/#films");
+  }, [router]);
 
   const exitFull = useCallback(() => {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -56,7 +56,7 @@ export default function FilmPage({ film, lang, back, watch }: Props) {
     <main className="jh-root">
       <header className="jh-header">
         <div className="jh-brand">
-          <a className="jh-logo" href={`/${lang}`}>
+          <a className="jh-logo" href="/">
             <img src="/media/logo.png" alt="JIMMY FILMS" />
           </a>
         </div>
