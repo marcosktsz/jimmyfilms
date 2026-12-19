@@ -179,7 +179,7 @@ export default function Site({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <Films title={t.films.title} watch={t.films.watch} films={films} lang={lang} i={1} />
+        <Films title={t.films.title} films={films} lang={lang} i={1} />
         <Panel className="jh-commercial" r={reels.commercial} {...t.commercial} kicker="02" active={index === 2} i={2} />
 
         <section className="jh-panel jh-contact" aria-label="Contacts" style={{ "--i": 3 } as CSSProperties}>

@@ -1,6 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+export function useSoundUnlocked() {
+  const [unlocked, setUnlocked] = useState(false);
+  useEffect(() => {
+    if (navigator.userActivation?.hasBeenActive) return setUnlocked(true);
+    const on = () => setUnlocked(true);
+    window.addEventListener("pointerdown", on, { once: true });
+    window.addEventListener("keydown", on, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", on);
+      window.removeEventListener("keydown", on);
+    };
+  }, []);
+  return unlocked;
+}
 
 type Props = { src: string; poster: string; className?: string; sound: boolean; startAt?: number };
 
