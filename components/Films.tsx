@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import SlideVideo from "./SlideVideo";
 import { createPortal } from "react-dom";
 import type { Lang } from "@/lib/content";
 import { fullParams, isVimeo, trailerParams, vimeoPlayerSrc, type Film } from "@/lib/films";
@@ -12,6 +13,8 @@ export default function Films({ title, watch, films, lang, i }: Props) {
   const [full, setFull] = useState(false);
   const [start, setStart] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
+  const resume = useRef(0);
+  const [unlocked, setUnlocked] = useState(false);
   const [playing, setPlaying] = useState(0);
   const [mounted, setMounted] = useState<number[]>([0]);
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
@@ -42,6 +45,17 @@ export default function Films({ title, watch, films, lang, i }: Props) {
       window.removeEventListener("keydown", onKey);
     };
   }, [full, exitFull]);
+
+  useEffect(() => {
+    if (navigator.userActivation?.hasBeenActive) return setUnlocked(true);
+    const on = () => setUnlocked(true);
+    window.addEventListener("pointerdown", on, { once: true });
+    window.addEventListener("keydown", on, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", on);
+      window.removeEventListener("keydown", on);
+    };
+  }, []);
 
   const target = hover ?? start;
   useEffect(() => {
@@ -79,7 +93,7 @@ export default function Films({ title, watch, films, lang, i }: Props) {
                   allow="autoplay; fullscreen; picture-in-picture"
                 />
               ) : (
-                <video src={film.trailerAsset} poster={film.thumbnail} autoPlay muted loop playsInline />
+                <SlideVideo src={film.trailerAsset} poster={film.thumbnail} sound={unlocked} startAt={resume.current} />
               )}
               {film.vimeoUrl && (
                 <button type="button" className="jh-trailer-hit" onClick={() => setFull(true)} aria-label={`${watch}: ${film.title}`}>
@@ -127,15 +141,16 @@ export default function Films({ title, watch, films, lang, i }: Props) {
                     aria-label={f.title}
                     onPointerEnter={(e) => e.pointerType === "mouse" && setHover(n)}
                     onPointerLeave={() => setHover(null)}
-                    onClick={() => {
+                    onClick={(e) => {
                       if (drag.current?.moved) return;
+                      resume.current = e.currentTarget.querySelector("video")?.currentTime ?? 0;
                       setOpen(n);
                     }}
                   >
                     <img className="jh-tile-glow" src={f.thumbnail} alt="" aria-hidden loading="lazy" />
                     <span className="jh-tile-card">
                       <img className="jh-tile-thumb" src={f.thumbnail} alt="" loading="lazy" />
-                      {mounted.includes(n) && !isVimeo(f.trailerAsset) && <video className={`jh-slide-video ${playing === n ? "on" : ""}`} src={f.trailerAsset} poster={f.thumbnail} autoPlay muted loop playsInline />}
+                      {mounted.includes(n) && !isVimeo(f.trailerAsset) && <SlideVideo className={`jh-slide-video ${playing === n ? "on" : ""}`} src={f.trailerAsset} poster={f.thumbnail} sound={unlocked && hover !== null && playing === n} />}
                       <span className="jh-tile-index">{String(n + 1).padStart(2, "0")}</span>
                       <h3>{f.title}</h3>
                     </span>
