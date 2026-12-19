@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export function useSoundUnlocked() {
   const [unlocked, setUnlocked] = useState(false);
@@ -24,6 +24,13 @@ const FADE_OUT = 500;
 
 export default function SlideVideo({ src, poster, className, sound, startAt = 0 }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
+
+  useLayoutEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.play().catch(() => {});
+    return () => v.pause();
+  }, []);
 
   useEffect(() => {
     const v = ref.current;

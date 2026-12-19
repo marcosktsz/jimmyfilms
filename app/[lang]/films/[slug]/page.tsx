@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FilmPage from "@/components/FilmPage";
@@ -14,10 +15,18 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/films/[slu
   return film ? { title: `${film.title} — Jimmy Films` } : {};
 }
 
-export default async function Page({ params }: PageProps<"/[lang]/films/[slug]">) {
+async function Film({ params }: Pick<PageProps<"/[lang]/films/[slug]">, "params">) {
   const { lang, slug } = await params;
   const film = films.find((f) => f.slug === slug);
   if (!(lang in content) || !film) notFound();
   const t = content[lang as Lang];
   return <FilmPage film={film} lang={lang as Lang} back={t.films.title} watch={t.films.watch} />;
+}
+
+export default function Page({ params }: PageProps<"/[lang]/films/[slug]">) {
+  return (
+    <Suspense fallback={null}>
+      <Film params={params} />
+    </Suspense>
+  );
 }

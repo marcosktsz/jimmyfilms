@@ -10,6 +10,8 @@ export const metadata: Metadata = {
     "Independent video production and branding. Jimmy Films crafts cinematic stories and identities with a point of view.",
 };
 
+export const instant = false;
+
 export function generateStaticParams() {
   return [{ lang: "it" }, { lang: "en" }];
 }

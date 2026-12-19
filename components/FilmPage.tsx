@@ -17,9 +17,11 @@ export default function FilmPage({ film, lang, back, watch }: Props) {
   const fs = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setStartAt(Number(sessionStorage.getItem("jh-resume")) || 0);
-    sessionStorage.removeItem("jh-resume");
-  }, []);
+    try {
+      const r = JSON.parse(sessionStorage.getItem("jh-resume") ?? "null");
+      if (r?.slug === film.slug && Date.now() - r.at < 10000) setStartAt(r.t);
+    } catch {}
+  }, [film.slug]);
 
   const goBack = useCallback(() => {
     if (sessionStorage.getItem("jh-nav") === "1") router.back();

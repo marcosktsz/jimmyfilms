@@ -49,7 +49,7 @@ export default function Films({ title, films, lang, i }: Props) {
 
   const open = (e: React.MouseEvent<HTMLButtonElement>, slug: string) => {
     if (drag.current?.moved) return;
-    sessionStorage.setItem("jh-resume", String(e.currentTarget.querySelector("video")?.currentTime ?? 0));
+    sessionStorage.setItem("jh-resume", JSON.stringify({ slug, t: e.currentTarget.querySelector("video")?.currentTime ?? 0, at: Date.now() }));
     sessionStorage.setItem("jh-nav", "1");
     router.push(`/films/${slug}`);
   };
